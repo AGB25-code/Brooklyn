@@ -1,0 +1,21 @@
+Quero refinar os textos da secção de Agendamento para garantir que correspondem à "Vibe" premium da marca Brooklyn.
+
+Atualiza o conteúdo de texto dessa secção com o seguinte:
+
+1. CABEÇALHO DA SECÇÃO:
+- Título (H2): "GARANTA O SEU LUGAR" (Em maiúsculas, fonte Oswald, espaçamento largo).
+- Subtítulo: "O seu estilo não pode esperar. Escolha o profissional e o horário ideal."
+
+2. OS PASSOS DO WIZARD (Rótulos):
+- Passo 1: "01. A UNIDADE" (Em vez de apenas "Localização").
+- Passo 2: "02. O PROFISSIONAL" (Em vez de "Barbeiro").
+- Passo 3: "03. O HORÁRIO" (Em vez de "Data").
+
+3. BOTÕES E AÇÕES:
+- Botões de seleção de loja: "BROOKLYN BAIXA" e "BROOKLYN BOAVISTA".
+- Botão Final (Ação): "CONFIRMAR VIA WHATSAPP" (Adiciona um ícone pequeno do WhatsApp se possível).
+
+4. FEEDBACK VISUAL:
+- Quando o utilizador seleciona um passo, adiciona um pequeno texto de feedback, ex: "Você escolheu: Corte com [Nome]".
+
+Mantém a tipografia robusta e legível.

@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brooklyn Barbearia - Estilo. Tradição. Excelência.</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0f0f0f',
+                        'dark-lighter': '#1a1a1a',
+                        'dark-card': '#121212',
+                        gold: '#D4AF37',
+                        'gold-dark': '#B8941F',
+                        copper: '#B87333',
+                    },
+                    fontFamily: {
+                        'oswald': ['Oswald', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Oswald', sans-serif;
+            letter-spacing: 0.1em;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #D4AF37;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .barber-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .barber-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .barber-card img {
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .barber-card:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0%);
+        }
+
+        .service-item {
+            border-bottom: 2px dotted rgba(212, 175, 55, 0.3);
+            transition: border-color 0.3s ease;
+        }
+
+        .service-item:hover {
+            border-color: rgba(212, 175, 55, 0.8);
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #B8941F 100%);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(212, 175, 55, 0.5);
+        }
+
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.85) 0%, rgba(18, 18, 18, 0.7) 100%);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .mobile-menu {
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.hidden {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+<body class="bg-dark text-gray-100">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 bg-dark/95 backdrop-blur-md border-b border-gold/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <h1 class="text-3xl font-bold text-gold tracking-widest">BROOKLYN</h1>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#inicio" class="nav-link text-gray-300 hover:text-gold text-sm font-medium tracking-wider active">INICIO</a>
+                    <a href="#brooklyn" class="nav-link text-gray-300 hover:text-gold text-sm font-medium tracking-wider">BROOKLYN</a>
+                    <a href="#barbeiros" class="nav-link text-gray-300 hover:text-gold text-sm font-medium tracking-wider">BARBEIROS</a>
+                    <a href="#contactos" class="nav-link text-gray-300 hover:text-gold text-sm font-medium tracking-wider">CONTACTOS</a>
+
+                    <!-- Language Toggle -->
+                    <div class="flex items-center space-x-2 border-l border-gold/30 pl-6">
+                        <button onclick="changeLanguage('pt')" class="lang-btn text-sm font-medium text-gold px-2 py-1 rounded hover:bg-gold/20 transition" data-lang="pt">PT</button>
+                        <span class="text-gold/50">|</span>
+                        <button onclick="changeLanguage('en')" class="lang-btn text-sm font-medium text-gray-400 px-2 py-1 rounded hover:bg-gold/20 transition" data-lang="en">EN</button>
+                    </div>
+
+                    <!-- CTA Button -->
+                    <a href="marcacao.html" class="btn-gold text-dark font-bold px-6 py-3 rounded text-sm tracking-wider">
+                        AGENDAR MARCAÇÃO
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-gold p-2">
+                        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-card border-t border-gold/20">
+            <div class="px-4 pt-4 pb-6 space-y-4">
+                <a href="#inicio" class="block text-gray-300 hover:text-gold text-sm font-medium tracking-wider py-2">INICIO</a>
+                <a href="#brooklyn" class="block text-gray-300 hover:text-gold text-sm font-medium tracking-wider py-2">BROOKLYN</a>
+                <a href="#barbeiros" class="block text-gray-300 hover:text-gold text-sm font-medium tracking-wider py-2">BARBEIROS</a>
+                <a href="#contactos" class="block text-gray-300 hover:text-gold text-sm font-medium tracking-wider py-2">CONTACTOS</a>
+
+                <!-- Language Toggle Mobile -->
+                <div class="flex items-center space-x-3 pt-4 border-t border-gold/20">
+                    <button onclick="changeLanguage('pt')" class="lang-btn text-sm font-medium text-gold px-3 py-2 rounded hover:bg-gold/20 transition" data-lang="pt">PT</button>
+                    <span class="text-gold/50">|</span>
+                    <button onclick="changeLanguage('en')" class="lang-btn text-sm font-medium text-gray-400 px-3 py-2 rounded hover:bg-gold/20 transition" data-lang="en">EN</button>
+                </div>
+
+                <a href="marcacao.html" class="block btn-gold text-dark text-center font-bold px-6 py-3 rounded text-sm tracking-wider mt-4">
+                    AGENDAR MARCAÇÃO
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section - Inicio -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-20" style="background: linear-gradient(135deg, rgba(15, 15, 15, 0.85) 0%, rgba(18, 18, 18, 0.7) 100%), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1920') center/cover;">
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto">
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-wider fade-in-up" data-translate="hero-title">
+                ESTILO. TRADIÇÃO. BROOKLYN.
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-10 font-light tracking-wide fade-in-up" style="animation-delay: 0.2s;" data-translate="hero-subtitle">
+                O corte clássico para o homem moderno
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center fade-in-up" style="animation-delay: 0.4s;">
+                <a href="marcacao.html" class="btn-gold text-dark font-bold px-10 py-4 rounded-lg text-lg tracking-wider inline-block">
+                    <span data-translate="cta-book">AGENDAR CORTE</span>
+                </a>
+                <a href="#brooklyn" class="border-2 border-gold text-gold font-bold px-10 py-4 rounded-lg text-lg tracking-wider hover:bg-gold hover:text-dark transition inline-block">
+                    <span data-translate="cta-discover">CONHEÇA-NOS</span>
+                </a>
+            </div>
+
+            <!-- Persuasive Stats -->
+            <div class="grid grid-cols-3 gap-8 mt-20 fade-in-up" style="animation-delay: 0.6s;">
+                <div class="text-center">
+                    <div class="text-4xl md:text-5xl font-bold text-gold mb-2">15+</div>
+                    <div class="text-sm md:text-base text-gray-400 uppercase tracking-wide" data-translate="stat-years">Anos de Tradição</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl md:text-5xl font-bold text-gold mb-2">8</div>
+                    <div class="text-sm md:text-base text-gray-400 uppercase tracking-wide" data-translate="stat-barbers">Barbeiros Experts</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl md:text-5xl font-bold text-gold mb-2">10K+</div>
+                    <div class="text-sm md:text-base text-gray-400 uppercase tracking-wide" data-translate="stat-clients">Clientes Satisfeitos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brooklyn Section -->
+    <section id="brooklyn" class="py-24 bg-dark-lighter">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <!-- Image -->
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gold/20 transform rotate-3 rounded-lg"></div>
+                    <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=800" alt="Brooklyn Interior" class="relative rounded-lg shadow-2xl w-full h-[600px] object-cover">
+                    <div class="absolute -bottom-8 -right-8 bg-gold text-dark p-8 rounded-lg shadow-xl">
+                        <div class="text-4xl font-bold">BROOKLYN</div>
+                        <div class="text-sm tracking-widest mt-2">EST. 2010</div>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div>
+                    <h2 class="text-5xl md:text-6xl font-bold text-white mb-6 tracking-wider" data-translate="brooklyn-title">
+                        A NOSSA HISTÓRIA
+                    </h2>
+                    <div class="w-24 h-1 bg-gold mb-8"></div>
+
+                    <p class="text-gray-300 text-lg mb-6 leading-relaxed" data-translate="brooklyn-p1">
+                        Desde 2010, a Brooklyn tem sido sinónimo de excelência e tradição na arte da barbearia. Inspirados pela atmosfera industrial e sofisticada de Brooklyn, Nova Iorque, criámos um espaço onde o estilo clássico encontra a modernidade.
+                    </p>
+
+                    <p class="text-gray-300 text-lg mb-6 leading-relaxed" data-translate="brooklyn-p2">
+                        Mais do que cortes de cabelo, oferecemos uma experiência completa. Cada detalhe é pensado para proporcionar momentos de qualidade, onde o homem moderno pode cuidar da sua imagem com o requinte que merece.
+                    </p>
+
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed" data-translate="brooklyn-p3">
+                        A nossa filosofia é simples: técnica apurada, produtos premium e um ambiente onde pode relaxar e ser você mesmo. Seja para um corte clássico ou um estilo arrojado, estamos aqui para realçar o melhor de si.
+                    </p>
+
+                    <!-- Features -->
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="flex items-start space-x-3">
+                            <div class="text-gold text-2xl">✓</div>
+                            <div>
+                                <h4 class="font-bold text-white mb-1" data-translate="feature1-title">Técnicas Clássicas</h4>
+                                <p class="text-sm text-gray-400" data-translate="feature1-desc">Tradição preservada</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="text-gold text-2xl">✓</div>
+                            <div>
+                                <h4 class="font-bold text-white mb-1" data-translate="feature2-title">Produtos Premium</h4>
+                                <p class="text-sm text-gray-400" data-translate="feature2-desc">Qualidade superior</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="text-gold text-2xl">✓</div>
+                            <div>
+                                <h4 class="font-bold text-white mb-1" data-translate="feature3-title">Ambiente Exclusivo</h4>
+                                <p class="text-sm text-gray-400" data-translate="feature3-desc">Design industrial chic</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="text-gold text-2xl">✓</div>
+                            <div>
+                                <h4 class="font-bold text-white mb-1" data-translate="feature4-title">Barbeiros Experts</h4>
+                                <p class="text-sm text-gray-400" data-translate="feature4-desc">Profissionais certificados</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="marcacao.html" class="btn-gold text-dark font-bold px-8 py-4 rounded-lg text-base tracking-wider inline-block">
+                        <span data-translate="cta-experience">VIVA A EXPERIÊNCIA</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Services Menu -->
+            <div class="mt-24 bg-dark-card rounded-2xl p-12 shadow-2xl">
+                <h3 class="text-4xl font-bold text-center text-white mb-4 tracking-wider" data-translate="services-title">NOSSOS SERVIÇOS</h3>
+                <p class="text-center text-gray-400 mb-12 text-lg" data-translate="services-subtitle">A arte de cuidar da sua imagem</p>
+
+                <div class="max-w-3xl mx-auto space-y-6">
+                    <div class="service-item flex items-center justify-between py-4">
+                        <span class="text-xl text-gray-300 font-medium" data-translate="service1">Corte de Cabelo</span>
+                        <span class="text-xl text-gold font-bold">25€</span>
+                    </div>
+                    <div class="service-item flex items-center justify-between py-4">
+                        <span class="text-xl text-gray-300 font-medium" data-translate="service2">Barba Completa</span>
+                        <span class="text-xl text-gold font-bold">20€</span>
+                    </div>
+                    <div class="service-item flex items-center justify-between py-4">
+                        <span class="text-xl text-gray-300 font-medium" data-translate="service3">Combo (Corte + Barba)</span>
+                        <span class="text-xl text-gold font-bold">40€</span>
+                    </div>
+                    <div class="service-item flex items-center justify-between py-4">
+                        <span class="text-xl text-gray-300 font-medium" data-translate="service4">Pai & Filho</span>
+                        <span class="text-xl text-gold font-bold">45€</span>
+                    </div>
+                    <div class="service-item flex items-center justify-between py-4">
+                        <span class="text-xl text-gray-300 font-medium" data-translate="service5">Tratamento Barba Premium</span>
+                        <span class="text-xl text-gold font-bold">30€</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Barbeiros Section -->
+    <section id="barbeiros" class="py-24 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-6xl font-bold text-white mb-4 tracking-wider" data-translate="barbers-title">
+                    ESCOLHA O SEU BARBEIRO
+                </h2>
+                <p class="text-xl text-gray-400" data-translate="barbers-subtitle">
+                    Profissionais dedicados à arte da barbearia
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Barber 1 -->
+                <div class="barber-card bg-dark-card rounded-lg overflow-hidden group">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600" alt="Miguel Silva" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-2">MIGUEL SILVA</h3>
+                        <p class="text-gold text-sm tracking-widest mb-3" data-translate="barber1-spec">FADE MASTER</p>
+                        <p class="text-gray-400 text-sm" data-translate="barber1-desc">Especialista em cortes modernos e degradês perfeitos. 8 anos de experiência.</p>
+                    </div>
+                </div>
+
+                <!-- Barber 2 -->
+                <div class="barber-card bg-dark-card rounded-lg overflow-hidden group">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=600" alt="João Costa" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-2">JOÃO COSTA</h3>
+                        <p class="text-gold text-sm tracking-widest mb-3" data-translate="barber2-spec">BARBA CLÁSSICA</p>
+                        <p class="text-gray-400 text-sm" data-translate="barber2-desc">Mestre em barbas e técnicas tradicionais com navalha. 12 anos de experiência.</p>
+                    </div>
+                </div>
+
+                <!-- Barber 3 -->
+                <div class="barber-card bg-dark-card rounded-lg overflow-hidden group">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=600" alt="Ricardo Santos" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-2">RICARDO SANTOS</h3>
+                        <p class="text-gold text-sm tracking-widest mb-3" data-translate="barber3-spec">ESTILO CONTEMPORÂNEO</p>
+                        <p class="text-gray-400 text-sm" data-translate="barber3-desc">Especialista em cortes modernos e styling. 6 anos de experiência.</p>
+                    </div>
+                </div>
+
+                <!-- Barber 4 -->
+                <div class="barber-card bg-dark-card rounded-lg overflow-hidden group">
+                    <div class="relative h-80 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600" alt="André Ferreira" class="w-full h-full object-cover filter grayscale group-hover:grayscale-0">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-2">ANDRÉ FERREIRA</h3>
+                        <p class="text-gold text-sm tracking-widest mb-3" data-translate="barber4-spec">CLÁSSICO & MODERNO</p>
+                        <p class="text-gray-400 text-sm" data-translate="barber4-desc">Versatilidade em todos os estilos. 10 anos de experiência.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="text-center mt-16">
+                <p class="text-2xl text-gray-300 mb-6" data-translate="barbers-cta-text">Pronto para o seu novo visual?</p>
+                <a href="marcacao.html" class="btn-gold text-dark font-bold px-12 py-5 rounded-lg text-lg tracking-wider inline-block">
+                    <span data-translate="cta-choose-barber">ESCOLHER BARBEIRO E HORÁRIO</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contactos Section -->
+    <section id="contactos" class="py-24 bg-dark-lighter">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl md:text-6xl font-bold text-white mb-4 tracking-wider" data-translate="contact-title">
+                    CONTACTOS
+                </h2>
+                <p class="text-xl text-gray-400" data-translate="contact-subtitle">Visite-nos ou entre em contacto</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- Brooklyn Baixa -->
+                <div class="bg-dark-card rounded-2xl p-8 shadow-xl border border-gold/20">
+                    <div class="flex items-start justify-between mb-6">
+                        <h3 class="text-3xl font-bold text-gold">BROOKLYN BAIXA</h3>
+                        <span class="bg-gold text-dark text-xs font-bold px-3 py-1 rounded" data-translate="flagship">FLAGSHIP</span>
+                    </div>
+
+                    <div class="space-y-4 mb-6">
+                        <div class="flex items-start space-x-3">
+                            <svg class="w-6 h-6 text-gold mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <div>
+                                <p class="text-gray-300">Rua de Santa Catarina, 234</p>
+                                <p class="text-gray-300">4000-442 Porto</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <a href="tel:+351220123456" class="text-gray-300 hover:text-gold transition">+351 220 123 456</a>
+                        </div>
+
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <div>
+                                <p class="text-gray-300"><span data-translate="schedule-weekday">Seg-Sex:</span> 9h - 20h</p>
+                                <p class="text-gray-300"><span data-translate="schedule-saturday">Sáb:</span> 9h - 19h</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="marcacao.html" class="block w-full bg-gold/10 border border-gold text-gold text-center font-bold py-3 rounded-lg hover:bg-gold hover:text-dark transition">
+                        <span data-translate="btn-book-baixa">AGENDAR NA BAIXA</span>
+                    </a>
+                </div>
+
+                <!-- Brooklyn Boavista -->
+                <div class="bg-dark-card rounded-2xl p-8 shadow-xl border border-gold/20">
+                    <h3 class="text-3xl font-bold text-gold mb-6">BROOKLYN BOAVISTA</h3>
+
+                    <div class="space-y-4 mb-6">
+                        <div class="flex items-start space-x-3">
+                            <svg class="w-6 h-6 text-gold mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                            <div>
+                                <p class="text-gray-300">Avenida da Boavista, 1456</p>
+                                <p class="text-gray-300">4100-114 Porto</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                            </svg>
+                            <a href="tel:+351220654321" class="text-gray-300 hover:text-gold transition">+351 220 654 321</a>
+                        </div>
+
+                        <div class="flex items-center space-x-3">
+                            <svg class="w-6 h-6 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <div>
+                                <p class="text-gray-300"><span data-translate="schedule-weekday">Seg-Sex:</span> 9h - 20h</p>
+                                <p class="text-gray-300"><span data-translate="schedule-saturday">Sáb:</span> 9h - 19h</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="marcacao.html" class="block w-full bg-gold/10 border border-gold text-gold text-center font-bold py-3 rounded-lg hover:bg-gold hover:text-dark transition">
+                        <span data-translate="btn-book-boavista">AGENDAR NA BOAVISTA</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Social & Additional Info -->
+            <div class="mt-12 text-center">
+                <h4 class="text-2xl font-bold text-white mb-4" data-translate="follow-us">SIGA-NOS</h4>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#" class="text-gold hover:text-white transition text-2xl">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="#" class="text-gold hover:text-white transition text-2xl">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="#" class="text-gold hover:text-white transition text-2xl">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm4.441 16.892c-2.102.144-6.784.144-8.883 0C5.282 16.736 5.017 15.622 5 12c.017-3.629.285-4.736 2.558-4.892 2.099-.144 6.782-.144 8.883 0C18.718 7.264 18.982 8.378 19 12c-.018 3.629-.285 4.736-2.559 4.892zM10 9.658l4.917 2.338L10 14.342V9.658z"/></svg>
+                    </a>
+                </div>
+
+                <p class="text-gray-400 text-lg">
+                    <span data-translate="contact-email-label">Email:</span> <a href="mailto:geral@brooklynbarber.pt" class="text-gold hover:text-white transition">geral@brooklynbarber.pt</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-card border-t border-gold/20 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p class="text-gray-400">&copy; 2024 Brooklyn Barbearia. <span data-translate="footer-rights">Todos os direitos reservados.</span></p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on a link
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Active navigation link
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Language translations
+        const translations = {
+            pt: {
+                'hero-title': 'ESTILO. TRADIÇÃO. BROOKLYN.',
+                'hero-subtitle': 'O corte clássico para o homem moderno',
+                'cta-book': 'AGENDAR CORTE',
+                'cta-discover': 'CONHEÇA-NOS',
+                'stat-years': 'Anos de Tradição',
+                'stat-barbers': 'Barbeiros Experts',
+                'stat-clients': 'Clientes Satisfeitos',
+                'brooklyn-title': 'A NOSSA HISTÓRIA',
+                'brooklyn-p1': 'Desde 2010, a Brooklyn tem sido sinónimo de excelência e tradição na arte da barbearia. Inspirados pela atmosfera industrial e sofisticada de Brooklyn, Nova Iorque, criámos um espaço onde o estilo clássico encontra a modernidade.',
+                'brooklyn-p2': 'Mais do que cortes de cabelo, oferecemos uma experiência completa. Cada detalhe é pensado para proporcionar momentos de qualidade, onde o homem moderno pode cuidar da sua imagem com o requinte que merece.',
+                'brooklyn-p3': 'A nossa filosofia é simples: técnica apurada, produtos premium e um ambiente onde pode relaxar e ser você mesmo. Seja para um corte clássico ou um estilo arrojado, estamos aqui para realçar o melhor de si.',
+                'feature1-title': 'Técnicas Clássicas',
+                'feature1-desc': 'Tradição preservada',
+                'feature2-title': 'Produtos Premium',
+                'feature2-desc': 'Qualidade superior',
+                'feature3-title': 'Ambiente Exclusivo',
+                'feature3-desc': 'Design industrial chic',
+                'feature4-title': 'Barbeiros Experts',
+                'feature4-desc': 'Profissionais certificados',
+                'cta-experience': 'VIVA A EXPERIÊNCIA',
+                'services-title': 'NOSSOS SERVIÇOS',
+                'services-subtitle': 'A arte de cuidar da sua imagem',
+                'service1': 'Corte de Cabelo',
+                'service2': 'Barba Completa',
+                'service3': 'Combo (Corte + Barba)',
+                'service4': 'Pai & Filho',
+                'service5': 'Tratamento Barba Premium',
+                'barbers-title': 'ESCOLHA O SEU BARBEIRO',
+                'barbers-subtitle': 'Profissionais dedicados à arte da barbearia',
+                'barber1-spec': 'FADE MASTER',
+                'barber1-desc': 'Especialista em cortes modernos e degradês perfeitos. 8 anos de experiência.',
+                'barber2-spec': 'BARBA CLÁSSICA',
+                'barber2-desc': 'Mestre em barbas e técnicas tradicionais com navalha. 12 anos de experiência.',
+                'barber3-spec': 'ESTILO CONTEMPORÂNEO',
+                'barber3-desc': 'Especialista em cortes modernos e styling. 6 anos de experiência.',
+                'barber4-spec': 'CLÁSSICO & MODERNO',
+                'barber4-desc': 'Versatilidade em todos os estilos. 10 anos de experiência.',
+                'barbers-cta-text': 'Pronto para o seu novo visual?',
+                'cta-choose-barber': 'ESCOLHER BARBEIRO E HORÁRIO',
+                'contact-title': 'CONTACTOS',
+                'contact-subtitle': 'Visite-nos ou entre em contacto',
+                'flagship': 'FLAGSHIP',
+                'schedule-weekday': 'Seg-Sex:',
+                'schedule-saturday': 'Sáb:',
+                'btn-book-baixa': 'AGENDAR NA BAIXA',
+                'btn-book-boavista': 'AGENDAR NA BOAVISTA',
+                'follow-us': 'SIGA-NOS',
+                'contact-email-label': 'Email:',
+                'footer-rights': 'Todos os direitos reservados.'
+            },
+            en: {
+                'hero-title': 'STYLE. TRADITION. BROOKLYN.',
+                'hero-subtitle': 'The classic cut for the modern man',
+                'cta-book': 'BOOK NOW',
+                'cta-discover': 'DISCOVER US',
+                'stat-years': 'Years of Tradition',
+                'stat-barbers': 'Expert Barbers',
+                'stat-clients': 'Satisfied Clients',
+                'brooklyn-title': 'OUR STORY',
+                'brooklyn-p1': 'Since 2010, Brooklyn has been synonymous with excellence and tradition in the art of barbering. Inspired by the industrial and sophisticated atmosphere of Brooklyn, New York, we created a space where classic style meets modernity.',
+                'brooklyn-p2': 'More than haircuts, we offer a complete experience. Every detail is designed to provide quality moments, where the modern man can take care of his image with the refinement he deserves.',
+                'brooklyn-p3': 'Our philosophy is simple: refined technique, premium products and an environment where you can relax and be yourself. Whether for a classic cut or a bold style, we are here to bring out the best in you.',
+                'feature1-title': 'Classic Techniques',
+                'feature1-desc': 'Preserved tradition',
+                'feature2-title': 'Premium Products',
+                'feature2-desc': 'Superior quality',
+                'feature3-title': 'Exclusive Environment',
+                'feature3-desc': 'Industrial chic design',
+                'feature4-title': 'Expert Barbers',
+                'feature4-desc': 'Certified professionals',
+                'cta-experience': 'LIVE THE EXPERIENCE',
+                'services-title': 'OUR SERVICES',
+                'services-subtitle': 'The art of taking care of your image',
+                'service1': 'Haircut',
+                'service2': 'Full Beard',
+                'service3': 'Combo (Haircut + Beard)',
+                'service4': 'Father & Son',
+                'service5': 'Premium Beard Treatment',
+                'barbers-title': 'CHOOSE YOUR BARBER',
+                'barbers-subtitle': 'Professionals dedicated to the art of barbering',
+                'barber1-spec': 'FADE MASTER',
+                'barber1-desc': 'Specialist in modern cuts and perfect fades. 8 years of experience.',
+                'barber2-spec': 'CLASSIC BEARD',
+                'barber2-desc': 'Master of beards and traditional razor techniques. 12 years of experience.',
+                'barber3-spec': 'CONTEMPORARY STYLE',
+                'barber3-desc': 'Specialist in modern cuts and styling. 6 years of experience.',
+                'barber4-spec': 'CLASSIC & MODERN',
+                'barber4-desc': 'Versatility in all styles. 10 years of experience.',
+                'barbers-cta-text': 'Ready for your new look?',
+                'cta-choose-barber': 'CHOOSE BARBER & TIME',
+                'contact-title': 'CONTACT',
+                'contact-subtitle': 'Visit us or get in touch',
+                'flagship': 'FLAGSHIP',
+                'schedule-weekday': 'Mon-Fri:',
+                'schedule-saturday': 'Sat:',
+                'btn-book-baixa': 'BOOK AT BAIXA',
+                'btn-book-boavista': 'BOOK AT BOAVISTA',
+                'follow-us': 'FOLLOW US',
+                'contact-email-label': 'Email:',
+                'footer-rights': 'All rights reserved.'
+            }
+        };
+
+        let currentLang = 'pt';
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            // Update all translatable elements
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+
+            // Update language toggle buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.remove('text-gray-400');
+                    btn.classList.add('text-gold');
+                } else {
+                    btn.classList.remove('text-gold');
+                    btn.classList.add('text-gray-400');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
